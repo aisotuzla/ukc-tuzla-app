@@ -1,0 +1,47 @@
+Napravi web aplikaciju za Dom Zdravlja Tuzla i UKC Gradina Tuzla koja zamjenjuje ručni upis pacijenata na papir za poziv na kontrolni pregled.
+
+1. DIZAJN I USER EXPERIENCE (PRILAGOĐEN TEHNIČKI MANJE ISKUSNIM KORISNICIMA):
+- Interfejs za medicinske sestre na šalteru mora biti maksimalno jednostavan, pregledan i čist, bez tehničkog žargona: velika čitljiva polja, jasna dugmad na našem jeziku ("Upiši pacijenta", "Pozvan", "Pregled obavljen", "Arhiviraj"), minimalan broj klikova za upis i jasan vizualni kontrast (svijetla, mirna medicinska tema bez suvišnih ukrasa).
+- Na glavnom ekranu medicinska sestra odmah vidi samo ono što joj treba za rad tog dana: brzo pretraživanje, dugme za upis novog pacijenta i preglednu listu pacijenata grupisanu po specijalizacijama.
+- U pozadini aplikacija treba imati naprednu arhitekturu, bazu podataka i analitički modul za doktore i nadređene (šefove odjela / glavne sestre / upravu), gdje se mogu pratiti svi historijski podaci, opterećenost doktora i statistika poziva, bez komplikovanja osnovnog ekrana za upis.
+
+2. UPIS PACIJENATA I GRUPISANJE:
+- Forma za upis pacijenta treba sadržavati:
+  - Ime i Prezime (obavezno)
+  - Broj telefona (obavezno, uz mogućnost brzog klika za poziv ili kopiranje broja)
+  - JMBG ili broj zdravstvenog kartona (opcionalno)
+  - Zdravstvena ustanova: Dom Zdravlja Tuzla ili UKC Gradina Tuzla
+  - Specijalizacija: Kardiologija, Ortopedija, Neurologija, Gastroenterologija, Pulmologija, Endokrinologija, Oftalmologija, Urologija, Pedijatrija, Interna medicina i sl. (sa mogućnošću dodavanja druge specijalizacije)
+  - Provjera uputnice (prilagođeno našem zdravstvenom sistemu):
+    - Checkbox / izbor: "Potrebna uputnica (DA / NE)"
+    - Kada je potrebna uputnica, dodatna opcija: "Uputnica već izdata (DA / NE)" kako bi sestra znala da li pacijenta treba upozoriti da izvadi uputnicu prije dolaska.
+  - Klinička / organizaciona napomena (npr. koje nalaze treba ponijeti ili u koje doba zvati).
+- Pacijenti se na listi mogu prikazati grupisani po specijalizaciji (sa brojem pacijenata u svakoj grupi) ili kao jedinstvena tabela, uz pretragu i filtere po ustanovi, specijalizaciji, uputnici i statusu.
+
+3. PROŠIRENI STATUSI POZIVA I ISHODA KONTAKTA:
+- Pored osnovnog upisa, svaka stavka pacijenta treba imati detaljno polje statusa poziva / kontakta (sa automatskim bilježenjem vremena promjene i broja pokušaja poziva):
+  - "Na čekanju (nije još pozvan)"
+  - "Pozvan — nije se javio"
+  - "Pozvan više puta — nije se javio"
+  - "Pozvan — zakazan termin"
+  - "Nije u mogućnosti da dođe na dogovoreni termin" (uz polje za kratki razlog i opciju ponovnog zakazivanja)
+  - "Pregled obavljen"
+  - "Arhiviran"
+- Omogućiti filtriranje liste po svakom od ovih statusa, kako bi sestre odmah mogle izdvojiti pacijente koje treba ponovo nazvati.
+
+4. RASPODJELA I RASPORED DOKTORA + SPRJEČAVANJE PREKLAPANJA TERMINA:
+- Napraviti modul za doktore i njihov raspored rada (ime i prezime doktora, specijalizacija, ustanova, ordinacija, radni dani, radno vrijeme od-do i trajanje jednog termina npr. 15, 20 ili 30 min).
+- Prilikom zakazivanja kontrole pacijentu, bira se doktor i datum, a aplikacija prikazuje samo slobodne termine i striktno blokira zauzete termine kako se dva pacijenta nikada ne bi preklopila.
+- Aplikacija mora biti spremna za povezivanje s internim sistemom rasporeda doktora (npr. BIS / IZIS): omogućiti unos ili uvoz/sinhronizaciju zauzetih blokova doktora (vizita, operaciona sala, pauza, odsustvo ili termini iz eksternog sistema putem JSON/API uvoza) koji se automatski računaju kao zauzeti pri zakazivanju.
+
+5. NAPREDNI PREGLED ZA NADREĐENE I OPTEREĆENOST DOKTORA (FILTERI I STATISTIKA):
+- Napraviti poseban pregled / izvještaj za doktore i nadređene koji prikazuje opterećenost i broj pacijenata po svakom doktoru i specijalizaciji:
+  - Koliko pacijenata doktor ima zakazano na dnevnoj osnovi (npr. danas ili za odabrani datum)
+  - Koliko pacijenata ima trenutno aktivno / na sedmičnoj i mjesečnoj osnovi
+  - Koliko je pacijenata doktor ukupno obavio u prošlosti (historijski pregled za odabrani period / mjesec / ukupno)
+  - Koji doktori trenutno imaju slobodne termine (i koliko slobodnih slotova imaju za odabrani dan ili sedmicu), uz mogućnost filtriranja liste doktora po kriteriju "Ima slobodnih termina" vs "Popunjen raspored", po specijalizaciji i ustanovi.
+
+6. OBAVLJENI PREGLEDI, TRAJNA ARHIVA I SIGURNOST PODATAKA:
+- Jednim klikom se označava da je pacijent odradio svoj pregled ("Pregled obavljen"), čime se bilježi datum i vrijeme završetka.
+- Obavljeni pacijenti se mogu prebaciti u trajnu Arhivu pregleda, gdje su svi historijski podaci sačuvani, pretraživi po datumu, imenu, specijalizaciji, doktoru i statusu, uz mogućnost izvoza u CSV/Excel tabelu za službenu evidenciju.
+- Koristi trajnu bazu podataka (Firebase Firestore + Google prijava osoblja) sa odvojenim ulogama (Medicinska sestra za brzi upis i pozivanje, Doktor za uvid u svoj raspored i potvrdu pregleda, Nadređeni/Administrator za kompletnu statistiku, upravljanje doktorima i pristup osoblja).
