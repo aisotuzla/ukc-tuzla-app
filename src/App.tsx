@@ -103,7 +103,7 @@ export default function App() {
 
   return <div className="app-shell">
     <aside className="sidebar">
-      <div className="brand"><div className="brand-icon"><HeartPulse size={23}/></div><div><b>UKC TUZLA</b><small>Kontrolni pregledi</small></div></div>
+      <div className="brand"><div className="brand-icon"><img src="ukc-logo-small.png" alt="UKC Logo" className="logo-icon"/></div><div><b>UKC TUZLA</b><small>Kontrolni pregledi</small></div></div>
       <div className="unit-label">GRADINA · DEMO SISTEM</div>
       <div className="nav-caption">RADNI PROSTOR</div>
       {nav.map(n=><button key={n.label} className={`nav-item ${page===n.label?"active":""}`} onClick={()=>{setPage(n.label);setSelected(null);}}><n.icon size={18}/>{n.label}</button>)}
