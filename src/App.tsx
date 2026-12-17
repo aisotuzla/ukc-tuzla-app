@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { Activity, Archive, Bell, CalendarDays, Check, ChevronDown, ClipboardList, Clock3, Download, FilePlus2, Filter, HeartPulse, LayoutDashboard, LogOut, Phone, Plus, Search, Settings, ShieldCheck, Stethoscope, Users, X } from "lucide-react";
 import { clinics, initialPatients, initialRequests, staffUsers } from "./data";
 import type { Patient, Request, Role, Status } from "./types";
+import ukcLogo from "./ukc-logo-small.png";
 
 const statusLabels: Record<Status,string> = {
   na_cekanju:"Na čekanju", pozvan_nije_se_javio:"Pozvan – nije se javio",
@@ -103,7 +104,7 @@ export default function App() {
 
   return <div className="app-shell">
     <aside className="sidebar">
-      <div className="brand"><div className="brand-icon"><img src="ukc-logo-small.png" alt="UKC Logo" className="logo-icon"/></div><div><b>UKC TUZLA</b><small>Kontrolni pregledi</small></div></div>
+      <div className="brand"><div className="brand-icon"><img src={ukcLogo} alt="UKC Logo" className="logo-icon"/></div><div><b>UKC TUZLA</b><small>Kontrolni pregledi</small></div></div>
       <div className="unit-label">GRADINA · DEMO SISTEM</div>
       <div className="nav-caption">RADNI PROSTOR</div>
       {nav.map(n=><button key={n.label} className={`nav-item ${page===n.label?"active":""}`} onClick={()=>{setPage(n.label);setSelected(null);}}><n.icon size={18}/>{n.label}</button>)}
